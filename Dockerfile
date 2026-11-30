@@ -18,7 +18,7 @@ FROM node:26.12.0-trixie-slim AS node
 
 # ZAP's own image, pinned by digest: ZAP, Java and the headless browser its AJAX spider drives. Node runs the agent's
 # TypeScript sources directly; it has no runtime dependencies.
-FROM ghcr.io/zaproxy/zaproxy:2.17.0@sha256:5ccfff9a411743ab2615136a2edd7416bec9ce41572fa94e935df38c14adb2b6
+FROM ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
 USER root
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=nuclei /out/nuclei /usr/local/bin/nuclei
