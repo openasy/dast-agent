@@ -19,15 +19,15 @@
   },
   "prettier": "@openasy/code-style/prettier",
   "engines": {
-    "node": ">=26.12.0",
+    "node": ">=26.15",
     "npm": ">=11"
   },
   "devDependencies": {
     "@openasy/code-style": "https://github.com/openasy/code-style/releases/download/v0.1.2/openasy-code-style-0.1.2.tgz",
-    "@types/node": "^26.6.5",
-    "oxlint": "1.87.0",
-    "prettier": "3.9.9",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "@types/node": "^26.6.12",
+    "oxlint": "1.99.0",
+    "prettier": "3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
