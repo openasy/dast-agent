@@ -35,6 +35,17 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -t dast-agent .
+
+      # ADR 0027. ZAP's own image brings Firefox, Java and add-ons that lag behind their fixes, so the scan lists what
+      # it finds and does not fail the build. The agent only runs scans, on a host of its own.
+      - name: Look for known vulnerabilities
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: dast-agent:latest
+          fail-build: false
+          only-fixed: true
+          severity-cutoff: high
+          output-format: table
       - run: docker run --rm dast-agent sh -c 'node --version && nuclei -version && /zap/zap.sh -cmd -silent -version && test -d /opt/nuclei-templates/http'
       - name: A site to scan
         run: |
